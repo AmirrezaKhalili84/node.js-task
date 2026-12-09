@@ -1,0 +1,18 @@
+{
+  "name": "sample-express-typescript",
+  "version": "1.0.0",
+  "description": "Chapter 3 - TypeScript: Extend Express.js with TypeScript",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^3.2.6"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.15",
+    "typescript": "^4.9.4"
+  }
+}
