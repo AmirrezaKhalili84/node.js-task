@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Component</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+               background: #f3f4f6; font-family: Arial, sans-serif; }
+        #root { width: min(90%, 650px); }
+        .weather-card { padding: 32px; border-radius: 16px; background: white;
+                        box-shadow: 0 8px 30px rgba(0,0,0,.08); text-align: center; }
+        .weather-card h1 { color: #1f2937; cursor: pointer; font-size: 24px; line-height: 1.5; }
+        .hint { color: #6b7280; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        function App() {
+            const WeatherComponent = (props) => {
+                const [count, setCount] = React.useState(0);
+
+                React.useEffect(() => {
+                    setCount(1);
+                }, []);
+
+                return (
+                    <div className="weather-card">
+                        <h1 onClick={() => setCount(count + 1)}>
+                            The weather is {props.weather}, and the counter shows {count}
+                        </h1>
+                        <p className="hint">Click the text to increase the counter.</p>
+                    </div>
+                );
+            };
+
+            return <WeatherComponent weather="sunny" />;
+        }
+
+        const container = document.getElementById("root");
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />);
+    </script>
+</body>
+</html>
